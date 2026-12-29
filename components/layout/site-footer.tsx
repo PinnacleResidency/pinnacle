@@ -83,18 +83,20 @@ export function SiteFooter() {
           }}
         >
           <div
-            className="flex items-center lg:order-2"
+            className="flex flex-wrap items-center lg:order-2"
             style={{ gap: fluid(40, 60) }}
           >
             {footerSocial.map((item) => (
-              <Link
+              <a
                 key={item.label}
                 href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-[#606060] underline decoration-solid underline-offset-2"
                 style={fluidText(16, 18, 20, 22)}
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
           </div>
           <p

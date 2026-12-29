@@ -20,7 +20,7 @@ export const megaMenus: Record<
     showCard: true,
     items: [
       { label: "About Pinnacle", href: "/about" },
-      { label: "Contact Us", href: "/book" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
   pathways: {
@@ -49,7 +49,13 @@ export const pathwayLinks = megaMenus.pathways.items
 export const resourceLinks = megaMenus.resources.items
 
 export function activeMegaId(pathname: string): MegaMenuId | null {
-  if (pathname.startsWith("/about") || pathname.startsWith("/book")) return "about"
+  if (
+    pathname.startsWith("/about") ||
+    pathname.startsWith("/book") ||
+    pathname.startsWith("/contact")
+  ) {
+    return "about"
+  }
   if (pathname.startsWith("/pathways")) return "pathways"
   if (
     pathname.startsWith("/case-studies") ||
@@ -89,9 +95,10 @@ export const footerColumns = [
 ] as const
 
 export const footerSocial = [
-  { label: "Email", href: "#" },
-  { label: "Instagram", href: "#" },
-  { label: "LinkedIn", href: "#" },
+  { label: "Email", href: "mailto:info@pinnacleresidency.com" },
+  { label: "WhatsApp", href: "https://wa.me/2349110360079" },
+  { label: "Instagram", href: "https://www.instagram.com/trypinnacle/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/pinnacle-residency/" },
 ] as const
 
 export const footerDisclaimer =
