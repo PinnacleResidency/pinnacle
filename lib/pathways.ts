@@ -156,20 +156,24 @@ export const eb1aPathway: PathwayContent = {
     },
     {
       question: "Can premium processing guarantee my petition gets approved?",
-      answer: "",
+      answer:
+        "No. Premium processing can speed up the I-140 decision itself for an additional fee, but it does not guarantee approval, and it does not speed up the adjustment of status or consular processing stages that follow.",
     },
     {
       question: "What happens if my profile isn't strong enough right now?",
-      answer: "",
+      answer:
+        "We'll tell you directly if that's the case, and where the specific gaps are. Sometimes the right move is to build up certain evidence first, or to look at a different pathway entirely. We'd rather give you an accurate picture upfront than take on a case that isn't ready.",
     },
     {
       question:
         "Do I need to be in the United States already to start this process?",
-      answer: "",
+      answer:
+        "No. You can begin working with us, and file your petition, from anywhere. Where you eventually apply for your green card, adjustment of status inside the US or consular processing abroad, depends on your specific circumstances.",
     },
     {
       question: "How do I get started on my green card journey with Pinnacle?",
-      answer: "",
+      answer:
+        "Book a strategy session. We'll review your background against EB-1A and EB-2 NIW criteria and give you an honest read on where you stand and which pathway fits.",
     },
   ],
   ctaCopy:
@@ -266,20 +270,24 @@ export const eb2NiwPathway: PathwayContent = {
     },
     {
       question: "Can premium processing guarantee my petition gets approved?",
-      answer: "",
+      answer:
+        "No. Premium processing can speed up the I-140 decision itself for an additional fee, but it does not guarantee approval, and it does not speed up the adjustment of status or consular processing stages that follow.",
     },
     {
       question: "What happens if my profile isn't strong enough right now?",
-      answer: "",
+      answer:
+        "We'll tell you directly if that's the case, and where the specific gaps are. Sometimes the right move is to build up certain evidence first, or to look at a different pathway entirely. We'd rather give you an accurate picture upfront than take on a case that isn't ready.",
     },
     {
       question:
         "Do I need to be in the United States already to start this process?",
-      answer: "",
+      answer:
+        "No. You can begin working with us, and file your petition, from anywhere. Where you eventually apply for your green card, adjustment of status inside the US or consular processing abroad, depends on your specific circumstances.",
     },
     {
       question: "How do I get started on my green card journey with Pinnacle?",
-      answer: "",
+      answer:
+        "Book a strategy session. We'll review your background against EB-1A and EB-2 NIW criteria and give you an honest read on where you stand and which pathway fits.",
     },
   ],
   ctaCopy:
