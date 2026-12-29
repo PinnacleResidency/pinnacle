@@ -23,12 +23,20 @@ export function BookStrategyButton({
   variant = "primary",
   fit = "hug",
   href = "/book",
+  target,
+  rel,
+  type,
+  disabled,
   children = "Book a Strategy Session",
 }: {
   className?: string
   variant?: keyof typeof variants
   fit?: "hug" | "card"
   href?: string
+  target?: string
+  rel?: string
+  type?: "button" | "submit"
+  disabled?: boolean
   children?: ReactNode
 }) {
   const styles = variants[variant]
@@ -37,31 +45,29 @@ export function BookStrategyButton({
   const disc = cardFit ? fromContainer(42) : undefined
   const arrow = cardFit ? fromContainer(26) : undefined
 
-  return (
-    <Link
-      href={href}
-      className={cn(
-        "inline-flex items-center justify-center overflow-hidden rounded-[32px] border border-solid font-medium whitespace-nowrap",
-        cardFit ? "max-w-full" : "w-fit gap-2.5 py-2 pr-2 pl-5",
-        styles.link,
-        className
-      )}
-      style={
-        cardFit
-          ? {
-              fontSize: fromContainer(20),
-              lineHeight: fromContainer(line),
-              letterSpacing: "-0.02em",
-              paddingTop: fromContainer(8),
-              paddingBottom: fromContainer(8),
-              paddingRight: fromContainer(8),
-              paddingLeft: fromContainer(20),
-              gap: fromContainer(10),
-              borderRadius: fromContainer(32),
-            }
-          : fluidText(20, 20, line, 26)
+  const classNames = cn(
+    "inline-flex items-center justify-center overflow-hidden rounded-[32px] border border-solid font-medium whitespace-nowrap",
+    cardFit ? "max-w-full" : "w-fit gap-2.5 py-2 pr-2 pl-5",
+    type && "cursor-pointer disabled:opacity-60",
+    styles.link,
+    className
+  )
+  const style = cardFit
+    ? {
+        fontSize: fromContainer(20),
+        lineHeight: fromContainer(line),
+        letterSpacing: "-0.02em",
+        paddingTop: fromContainer(8),
+        paddingBottom: fromContainer(8),
+        paddingRight: fromContainer(8),
+        paddingLeft: fromContainer(20),
+        gap: fromContainer(10),
+        borderRadius: fromContainer(32),
       }
-    >
+    : fluidText(20, 20, line, 26)
+
+  const content = (
+    <>
       {children}
       <span
         className={cn(
@@ -89,6 +95,26 @@ export function BookStrategyButton({
           }
         />
       </span>
+    </>
+  )
+
+  if (type) {
+    return (
+      <button type={type} disabled={disabled} className={classNames} style={style}>
+        {content}
+      </button>
+    )
+  }
+
+  return (
+    <Link
+      href={href}
+      target={target}
+      rel={rel}
+      className={classNames}
+      style={style}
+    >
+      {content}
     </Link>
   )
 }

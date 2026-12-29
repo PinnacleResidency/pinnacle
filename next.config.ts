@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/guide",
+        destination: "/guide/two-roads-to-america.pdf",
+        permanent: false,
+      },
+    ]
+  },
   async headers() {
     return [
       {
@@ -17,6 +26,15 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+      {
+        source: "/guide/two-roads-to-america.pdf",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'inline; filename="two-roads-to-america.pdf"',
           },
         ],
       },
