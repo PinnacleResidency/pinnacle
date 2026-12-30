@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/guide",
-        destination: "/guide/two-roads-to-america.pdf",
+        destination: "/#guide",
         permanent: false,
       },
     ]
@@ -26,15 +26,6 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
-          },
-        ],
-      },
-      {
-        source: "/guide/two-roads-to-america.pdf",
-        headers: [
-          {
-            key: "Content-Disposition",
-            value: 'inline; filename="two-roads-to-america.pdf"',
           },
         ],
       },
