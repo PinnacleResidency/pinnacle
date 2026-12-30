@@ -87,15 +87,14 @@ export const footerColumns = [
   {
     heading: "Legal",
     links: [
-      { label: "Privacy policy", href: "#" },
-      { label: "Terms of service", href: "#" },
-      { label: "Refund policy", href: "#" },
+      { label: "Privacy policy", href: "/privacy" },
+      { label: "Terms of service", href: "/terms" },
+      { label: "Refund policy", href: "/refund" },
     ],
   },
 ] as const
 
 export const footerSocial = [
-  { label: "Email", href: "mailto:info@pinnacleresidency.com" },
   { label: "WhatsApp", href: "https://wa.me/2349110360079" },
   { label: "Instagram", href: "https://www.instagram.com/trypinnacle/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/pinnacle-residency/" },
