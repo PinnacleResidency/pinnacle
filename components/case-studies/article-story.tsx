@@ -1,5 +1,8 @@
+"use client"
+
 import Image from "next/image"
 
+import { Land } from "@/components/motion/land"
 import { fluid, fluidText } from "@/lib/fluid"
 import type { CaseStudyArticle } from "@/lib/case-studies"
 import { cn } from "@/lib/utils"
@@ -45,8 +48,13 @@ export function CaseStudyStory({ article }: { article: CaseStudyArticle }) {
             gap: fluid(32, 32),
           }}
         >
-          {article.sections.map((section) => (
-            <div key={section.title} className="flex flex-col" style={{ gap: fluid(32, 32) }}>
+          {article.sections.map((section, index) => (
+            <Land
+              key={section.title}
+              delay={index * 0.08}
+              className="flex flex-col"
+              style={{ gap: fluid(32, 32) }}
+            >
               <div className="h-px w-full bg-[#e4e2dd]" />
               <div
                 className="flex w-full items-start"
@@ -86,7 +94,7 @@ export function CaseStudyStory({ article }: { article: CaseStudyArticle }) {
                   </p>
                 </div>
               </div>
-            </div>
+            </Land>
           ))}
         </div>
       </div>

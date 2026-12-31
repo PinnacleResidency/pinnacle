@@ -1,3 +1,6 @@
+"use client"
+
+import { Land } from "@/components/motion/land"
 import { fluid, fluidText } from "@/lib/fluid"
 
 const mobileGradient =
@@ -39,7 +42,7 @@ export function AboutWhy() {
           <span className="text-[#707070]">Why Pinnacle </span>
           <span className="text-[#1c2f00]">Exists</span>
         </h2>
-        <div
+        <Land
           className="flex w-full flex-col text-[#606060]"
           style={{
             ...fluidText(18, 20, 22, 24),
@@ -70,7 +73,7 @@ export function AboutWhy() {
             evidence a case actually has, and a refusal to use templates where a
             person&apos;s real story should be.
           </p>
-        </div>
+        </Land>
       </div>
     </section>
   )

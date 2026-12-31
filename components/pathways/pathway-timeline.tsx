@@ -1,3 +1,6 @@
+"use client"
+
+import { Land } from "@/components/motion/land"
 import { HeadingRuns } from "@/components/pathways/heading-runs"
 import { fluid, fluidText } from "@/lib/fluid"
 import type { PathwayContent, TimelineField, TimelineRow } from "@/lib/pathways"
@@ -97,12 +100,13 @@ export function PathwayTimeline({ content }: { content: PathwayContent }) {
             </div>
 
             <div className="flex flex-col" style={{ gap: fluid(8, 8) }}>
-              {timeline.rows.map((row) => {
+              {timeline.rows.map((row, index) => {
                 const order = row.mobileOrder ?? defaultMobileOrder
 
                 return (
-                  <article
+                  <Land
                     key={row.stage}
+                    delay={index * 0.08}
                     className="w-full rounded-[16px] border border-solid border-[#e4e2dd] bg-[#fffcf4]"
                     style={{
                       paddingTop: fluid(19, 39),
@@ -140,7 +144,7 @@ export function PathwayTimeline({ content }: { content: PathwayContent }) {
                       <p className="pr-4">{row.standard}</p>
                       <p>{row.premium}</p>
                     </div>
-                  </article>
+                  </Land>
                 )
               })}
             </div>

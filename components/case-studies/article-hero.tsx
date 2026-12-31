@@ -1,5 +1,8 @@
+"use client"
+
 import Image from "next/image"
 
+import { CropZoom } from "@/components/motion/land"
 import { fluid, fluidText } from "@/lib/fluid"
 import {
   caseStudyPhotoCaption,
@@ -43,6 +46,7 @@ export function CaseStudyHero({ study }: { study: CaseStudy }) {
           <div
             className="relative order-2 isolate mx-[3px] mb-1 h-[480px] overflow-hidden rounded-[16px] lg:order-1 lg:mx-2 lg:my-2 lg:h-[634px] lg:w-[min(507px,40%)] lg:shrink-0 lg:rounded-[20px]"
           >
+            <CropZoom className="absolute inset-0" onView={false}>
             <Image
               src={study.image}
               alt={study.imageAlt}
@@ -59,6 +63,7 @@ export function CaseStudyHero({ study }: { study: CaseStudy }) {
                 objectFit: study.desktopCrop.cover ? "cover" : undefined,
               }}
             />
+            </CropZoom>
             <div
               className="pointer-events-none absolute inset-0"
               style={{

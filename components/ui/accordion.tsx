@@ -64,12 +64,12 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="overflow-hidden text-sm transition-[height] duration-150 ease-out [height:var(--accordion-panel-height)] data-closed:![height:0px] data-ending-style:![height:0px] data-starting-style:![height:0px]"
+      className="group/accordion-panel overflow-hidden text-sm transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-0 [height:var(--accordion-panel-height)] data-closed:![height:0px] data-ending-style:![height:0px] data-starting-style:![height:0px]"
       {...props}
     >
       <div
         className={cn(
-          "pt-0 pb-2.5 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+          "pt-0 pb-2.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-closed/accordion-panel:-translate-y-2 group-data-starting-style/accordion-panel:-translate-y-2 group-data-ending-style/accordion-panel:-translate-y-2 motion-reduce:translate-y-0 motion-reduce:transition-none [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
           className
         )}
         style={contentStyle}

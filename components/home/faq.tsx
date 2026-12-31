@@ -1,8 +1,12 @@
+"use client"
+
 import Image from "next/image"
+import { motion, useReducedMotion } from "motion/react"
 
 import { BookStrategyButton } from "@/components/cta/book-strategy-button"
 import { FaqList, type FaqItem } from "@/components/home/faq-list"
 import { fluid, fluidText } from "@/lib/fluid"
+import { inViewOnce, landCards, slideFrom, useDesktop } from "@/lib/section-motion"
 
 export function Faq({
   items,
@@ -15,8 +19,12 @@ export function Faq({
   copy?: string
   mobileCopy?: string
 } = {}) {
+  const reduce = useReducedMotion() ?? false
+  const { desktop, ready } = useDesktop()
+  const forkKey = `${ready ? (desktop ? "d" : "m") : "s"}`
+
   return (
-    <section id="faq" className="bg-white">
+    <section id="faq" className="overflow-x-clip bg-white">
       <div
         className="mx-auto flex w-full max-w-[1512px] flex-col lg:flex-row lg:items-center lg:justify-between"
         style={{
@@ -26,12 +34,17 @@ export function Faq({
           gap: fluid(40, 70),
         }}
       >
-        <article
+        <motion.article
+          key={`panel-${forkKey}`}
           className="relative flex w-full min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-solid border-[#489832] bg-[#489832] lg:max-w-[472px] lg:flex-[472]"
           style={{
             minHeight: compact ? fluid(350, 450) : fluid(420, 620),
             padding: fluid(20, 40),
           }}
+          initial={ready ? slideFrom("left", desktop, reduce, 40) : false}
+          whileInView={{ x: 0, y: 0 }}
+          viewport={inViewOnce}
+          transition={landCards}
         >
           <Image
             src="/images/faq/vector.svg"
@@ -79,7 +92,7 @@ export function Faq({
               Get in touch
             </BookStrategyButton>
           </div>
-        </article>
+        </motion.article>
 
         <div className="w-full min-w-0 lg:max-w-[720px] lg:flex-[720]">
           <FaqList items={items} />

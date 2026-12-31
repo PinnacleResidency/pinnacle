@@ -22,6 +22,8 @@
 .DS_Store
 *.pem
 .tmp-guide-pdf/
+.data/
+.claude/
 
 # debug
 npm-debug.log*

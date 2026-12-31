@@ -1,6 +1,9 @@
+"use client"
+
 import Image from "next/image"
 
 import { BookStrategyButton } from "@/components/cta/book-strategy-button"
+import { Land } from "@/components/motion/land"
 import { fluid, fluidText } from "@/lib/fluid"
 
 const principles = [
@@ -35,7 +38,9 @@ export function AboutPrinciples() {
           gap: fluid(40, 82),
         }}
       >
-        <article
+        <Land
+          side="left"
+          distance={40}
           className="flex w-full min-w-0 flex-col justify-between overflow-hidden rounded-[24px] bg-[#489832] lg:max-w-[570px] lg:flex-[570]"
           style={{
             minHeight: fluid(400, 500),
@@ -56,15 +61,17 @@ export function AboutPrinciples() {
             </p>
           </div>
           <BookStrategyButton variant="onGreen" className="self-start" />
-        </article>
+        </Land>
 
         <ul
           className="flex w-full min-w-0 list-none flex-col lg:max-w-[620px] lg:flex-[620]"
           style={{ gap: fluid(32, 32) }}
         >
-          {principles.map((principle) => (
-            <li
-              key={principle.title}
+          {principles.map((principle, index) => (
+            <li key={principle.title}>
+            <Land
+              side="right"
+              delay={index * 0.08}
               className="flex items-start border-t border-[#e6e6e6]"
               style={{
                 paddingTop: fluid(32, 32),
@@ -94,6 +101,7 @@ export function AboutPrinciples() {
                   {principle.body}
                 </p>
               </div>
+            </Land>
             </li>
           ))}
         </ul>

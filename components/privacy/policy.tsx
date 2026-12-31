@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 
+import { Land } from "@/components/motion/land"
 import { fluid, fluidText } from "@/lib/fluid"
 import {
   privacyCaseStudy,
@@ -30,15 +31,17 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section className="flex w-full flex-col" style={{ gap: fluid(12, 12) }}>
-      <h2
-        className="w-full font-medium text-[#707070]"
-        style={fluidText(28, 40, 32, 40)}
-      >
-        {n}. {title}
-      </h2>
-      {children}
-    </section>
+    <Land>
+      <section className="flex w-full flex-col" style={{ gap: fluid(12, 12) }}>
+        <h2
+          className="w-full font-medium text-[#707070]"
+          style={fluidText(28, 40, 32, 40)}
+        >
+          {n}. {title}
+        </h2>
+        {children}
+      </section>
+    </Land>
   )
 }
 
@@ -73,9 +76,11 @@ export function PrivacyPolicy() {
           gap: fluid(40, 60),
         }}
       >
-        <p className="w-full text-[#606060]" style={fluidText(18, 20, 22, 24)}>
-          {privacyIntro}
-        </p>
+        <Land>
+          <p className="w-full text-[#606060]" style={fluidText(18, 20, 22, 24)}>
+            {privacyIntro}
+          </p>
+        </Land>
 
         <Section n={1} title="Who Are We?">
           <Body>
