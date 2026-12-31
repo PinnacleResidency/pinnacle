@@ -1,9 +1,20 @@
+"use client"
+
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { fromContainer, fluidText } from "@/lib/fluid"
 import { cn } from "@/lib/utils"
+
+const MotionLink = motion.create(Link)
+
+const discHover = {
+  rest: { x: 0, y: 0 },
+  hover: { x: 2, y: -2 },
+  tap: { x: 0, y: 0 },
+}
 
 const variants = {
   primary: {
@@ -27,6 +38,7 @@ export function BookStrategyButton({
   rel,
   type,
   disabled,
+  presentational = false,
   children = "Book a Strategy Session",
 }: {
   className?: string
@@ -37,8 +49,10 @@ export function BookStrategyButton({
   rel?: string
   type?: "button" | "submit"
   disabled?: boolean
+  presentational?: boolean
   children?: ReactNode
 }) {
+  const reduce = useReducedMotion() ?? false
   const styles = variants[variant]
   const line = variant === "onGreen" ? 26 : 22
   const cardFit = fit === "card"
@@ -46,9 +60,9 @@ export function BookStrategyButton({
   const arrow = cardFit ? fromContainer(26) : undefined
 
   const classNames = cn(
-    "inline-flex items-center justify-center overflow-hidden rounded-[32px] border border-solid font-medium whitespace-nowrap",
+    "inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-[32px] border border-solid font-medium whitespace-nowrap",
     cardFit ? "max-w-full" : "w-fit gap-2.5 py-2 pr-2 pl-5",
-    type && "cursor-pointer disabled:opacity-60",
+    type && "disabled:cursor-not-allowed disabled:opacity-60",
     styles.link,
     className
   )
@@ -69,7 +83,8 @@ export function BookStrategyButton({
   const content = (
     <>
       {children}
-      <span
+      <motion.span
+        variants={discHover}
         className={cn(
           "flex shrink-0 items-center justify-center rounded-full shadow-[0px_2px_2px_rgb(0_0_0_/_0.1)]",
           cardFit ? undefined : "size-[42px] p-2",
@@ -80,6 +95,7 @@ export function BookStrategyButton({
             ? { width: disc, height: disc, padding: fromContainer(8) }
             : undefined
         }
+        transition={{ type: "spring", stiffness: 420, damping: 24 }}
       >
         <Image
           src={styles.arrow}
@@ -94,27 +110,57 @@ export function BookStrategyButton({
               : { width: 26, height: 26 }
           }
         />
-      </span>
+      </motion.span>
     </>
   )
 
+  const motionProps = reduce
+    ? {}
+    : {
+        initial: "rest" as const,
+        whileHover: "hover" as const,
+        whileTap: disabled ? undefined : ("tap" as const),
+      }
+
+  if (presentational) {
+    return (
+      <motion.span
+        data-cta=""
+        aria-hidden
+        className={classNames}
+        style={style}
+      >
+        {content}
+      </motion.span>
+    )
+  }
+
   if (type) {
     return (
-      <button type={type} disabled={disabled} className={classNames} style={style}>
+      <motion.button
+        type={type}
+        disabled={disabled}
+        data-cta=""
+        className={classNames}
+        style={style}
+        {...motionProps}
+      >
         {content}
-      </button>
+      </motion.button>
     )
   }
 
   return (
-    <Link
+    <MotionLink
       href={href}
       target={target}
       rel={rel}
+      data-cta=""
       className={classNames}
       style={style}
+      {...motionProps}
     >
       {content}
-    </Link>
+    </MotionLink>
   )
 }

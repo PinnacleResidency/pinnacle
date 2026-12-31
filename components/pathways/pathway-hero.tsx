@@ -1,6 +1,9 @@
+"use client"
+
 import Image from "next/image"
 
 import { BookStrategyButton } from "@/components/cta/book-strategy-button"
+import { CropZoom, Land } from "@/components/motion/land"
 import { HeadingRuns } from "@/components/pathways/heading-runs"
 import { fluid, fluidText } from "@/lib/fluid"
 import type { PathwayContent } from "@/lib/pathways"
@@ -79,7 +82,10 @@ export function PathwayHero({ content }: { content: PathwayContent }) {
           <BookStrategyButton>Get Started</BookStrategyButton>
         </div>
 
-        <div
+        <Land
+          side="right"
+          distance={40}
+          onView={false}
           className="relative w-full min-w-0 shrink-0 overflow-hidden rounded-[24px] lg:w-[600px]"
           style={{
             maxWidth: fluid(392, 600),
@@ -87,15 +93,17 @@ export function PathwayHero({ content }: { content: PathwayContent }) {
             alignSelf: centered ? "center" : "flex-start",
           }}
         >
-          <Image
-            src="/images/pathways/liberty.jpg"
-            alt={hero.imageAlt}
-            fill
-            sizes="(min-width: 1024px) 600px, 392px"
-            preload
-            className="object-cover"
-          />
-        </div>
+          <CropZoom className="absolute inset-0" onView={false}>
+            <Image
+              src="/images/pathways/liberty.jpg"
+              alt={hero.imageAlt}
+              fill
+              sizes="(min-width: 1024px) 600px, 392px"
+              preload
+              className="object-cover"
+            />
+          </CropZoom>
+        </Land>
       </div>
     </section>
   )

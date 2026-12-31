@@ -1,3 +1,4 @@
+import { Land } from "@/components/motion/land"
 import { fluid, fluidText } from "@/lib/fluid"
 
 const mobileGradient =
@@ -30,26 +31,33 @@ export function LegalHero({
       />
 
       <div
-        className="relative mx-auto flex w-full max-w-[1512px] flex-col"
+        className="relative mx-auto w-full max-w-[1512px]"
         style={{
           paddingInline: fluid(24, 120),
           paddingTop: fluid(120, 176),
           paddingBottom: fluid(59, 80),
-          gap: fluid(12, 24),
         }}
       >
-        <h1
-          className="w-full font-medium text-[#1c2f00]"
-          style={{
-            ...fluidText(56, 72, 52, 70),
-            maxWidth: fluid(392, 1013),
-          }}
+        <Land
+          side="left"
+          distance={40}
+          onView={false}
+          className="flex w-full flex-col"
+          style={{ gap: fluid(12, 24) }}
         >
-          {title}
-        </h1>
-        <p className="text-[#707070]" style={fluidText(18, 24, 22, 28)}>
-          {updatedOn}
-        </p>
+          <h1
+            className="w-full font-medium text-[#1c2f00]"
+            style={{
+              ...fluidText(56, 72, 52, 70),
+              maxWidth: fluid(392, 1013),
+            }}
+          >
+            {title}
+          </h1>
+          <p className="text-[#707070]" style={fluidText(18, 24, 22, 28)}>
+            {updatedOn}
+          </p>
+        </Land>
       </div>
     </section>
   )

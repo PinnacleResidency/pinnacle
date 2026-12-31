@@ -1,6 +1,9 @@
+"use client"
+
 import Image from "next/image"
 
 import { BookStrategyButton } from "@/components/cta/book-strategy-button"
+import { CropZoom, Land } from "@/components/motion/land"
 import { fluid, fluidText } from "@/lib/fluid"
 import { sessionSteps } from "@/lib/book"
 
@@ -49,30 +52,35 @@ export function BookHonestLook() {
             <span className="text-[#707070]"> at Where You Stand</span>
           </h2>
 
-          <div
+          <Land
+            side="left"
+            distance={40}
             className="relative w-full min-w-0 overflow-hidden rounded-[24px] lg:w-[700px] lg:shrink-0"
             style={{
               maxWidth: fluid(392, 700),
               height: fluid(342, 480),
             }}
           >
-            <Image
-              src="/images/book/chess.jpg"
-              alt="Chess pieces on a board"
-              width={750}
-              height={750}
-              sizes="(min-width: 1024px) 700px, 392px"
-              className="absolute max-w-none"
-              style={{
-                height: "125.83%",
-                width: "109.82%",
-                left: "-9.88%",
-                top: "-20.23%",
-              }}
-            />
-          </div>
+            <CropZoom className="absolute inset-0">
+              <Image
+                src="/images/book/chess.jpg"
+                alt="Chess pieces on a board"
+                width={750}
+                height={750}
+                sizes="(min-width: 1024px) 700px, 392px"
+                className="absolute max-w-none"
+                style={{
+                  height: "125.83%",
+                  width: "109.82%",
+                  left: "-9.88%",
+                  top: "-20.23%",
+                }}
+              />
+            </CropZoom>
+          </Land>
 
-          <div
+          <Land
+            side="right"
             className="flex w-full min-w-0 flex-col items-start lg:w-[500px] lg:shrink-0"
             style={{
               marginTop: fluid(24, 0),
@@ -105,7 +113,7 @@ export function BookHonestLook() {
               </div>
             </div>
             <BookStrategyButton>Get Started</BookStrategyButton>
-          </div>
+          </Land>
         </div>
 
         <div
@@ -137,10 +145,11 @@ export function BookHonestLook() {
             className="grid w-full list-none grid-cols-1 lg:grid-cols-3"
             style={{ gap: fluid(8, 16) }}
           >
-            {sessionSteps.map((step) => (
-              <li
-                key={step.title}
-                className="flex flex-col overflow-hidden rounded-[16px] border border-solid border-[#e4e2dd] bg-white"
+            {sessionSteps.map((step, index) => (
+              <li key={step.title}>
+              <Land
+                delay={index * 0.08}
+                className="flex h-full flex-col overflow-hidden rounded-[16px] border border-solid border-[#e4e2dd] bg-white"
                 style={{
                   paddingInline: fluid(20, 30),
                   paddingBlock: fluid(24, 32),
@@ -174,6 +183,7 @@ export function BookHonestLook() {
                     {step.body}
                   </p>
                 </div>
+              </Land>
               </li>
             ))}
           </ul>

@@ -1,26 +1,41 @@
+"use client"
+
 import Link from "next/link"
+import { motion, useReducedMotion } from "motion/react"
 
 import { FooterWordmark } from "@/components/branding/logo"
 import { fluid, fluidText } from "@/lib/fluid"
+import { inViewOnce, landCards, useDesktop } from "@/lib/section-motion"
 import { footerColumns, footerDisclaimer, footerSocial } from "@/lib/site-nav"
 
 export function SiteFooter() {
+  const reduce = useReducedMotion() ?? false
+  const { desktop, ready } = useDesktop()
+  const forkKey = `${ready ? (desktop ? "d" : "m") : "s"}`
+
   return (
     <footer
-      className="bg-white"
+      className="overflow-x-clip bg-white"
       style={{
         paddingInline: fluid(24, 60),
         paddingTop: fluid(32, 48),
         paddingBottom: fluid(40, 64),
       }}
     >
-      <div
+      <motion.div
+        key={forkKey}
         className="mx-auto w-full max-w-[1392px] overflow-hidden rounded-[24px] border border-[#def2d9] bg-[#f9fff8]"
         style={{
           paddingInline: fluid(24, 60),
           paddingTop: fluid(24, 60),
           paddingBottom: fluid(24, 40),
         }}
+        initial={
+          ready && !reduce ? { y: desktop ? 24 : 8 } : false
+        }
+        whileInView={{ y: 0 }}
+        viewport={inViewOnce}
+        transition={landCards}
       >
         <FooterWordmark />
 
@@ -106,7 +121,7 @@ export function SiteFooter() {
             ©2026 Pinnacle Residency. All rights reserved.
           </p>
         </div>
-      </div>
+      </motion.div>
     </footer>
   )
 }

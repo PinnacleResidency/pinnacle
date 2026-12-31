@@ -1,5 +1,8 @@
+"use client"
+
 import Image from "next/image"
 
+import { Land } from "@/components/motion/land"
 import { HeadingRuns } from "@/components/pathways/heading-runs"
 import { fluid, fluidText } from "@/lib/fluid"
 import type { PathwayContent } from "@/lib/pathways"
@@ -39,7 +42,9 @@ export function PathwayDefine({ content }: { content: PathwayContent }) {
           className="flex w-full flex-col"
           style={{ gap: fluid(20, 24) }}
         >
-          <div
+          <Land
+            side="left"
+            distance={40}
             className="flex w-full flex-col overflow-hidden rounded-[24px] bg-[#8ee377] lg:flex-row"
             style={{
               padding: fluid(8, 16),
@@ -105,9 +110,10 @@ export function PathwayDefine({ content }: { content: PathwayContent }) {
                 className="flex w-full list-none flex-col"
                 style={{ gap: fluid(16, 16) }}
               >
-                {define.criteria.map((criterion) => (
-                  <li
-                    key={criterion.title ?? criterion.body}
+                {define.criteria.map((criterion, index) => (
+                  <li key={criterion.title ?? criterion.body}>
+                  <Land
+                    delay={0.08 + index * 0.08}
                     className="flex w-full items-start"
                     style={{ gap: fluid(10, 10) }}
                   >
@@ -138,11 +144,12 @@ export function PathwayDefine({ content }: { content: PathwayContent }) {
                         {criterion.body}
                       </p>
                     )}
+                  </Land>
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
+          </Land>
 
           <p className="w-full text-[#404040]" style={fluidText(18, 20, 22, 24)}>
             {define.footnote}

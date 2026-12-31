@@ -1,6 +1,7 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 
+import { Land } from "@/components/motion/land"
 import { fluid, fluidText } from "@/lib/fluid"
 import type { LegalBlock, LegalSection } from "@/lib/legal"
 
@@ -163,24 +164,28 @@ export function LegalBody({
           gap: fluid(40, 60),
         }}
       >
-        <p className="w-full text-[#606060]" style={fluidText(18, 20, 22, 24)}>
-          <Linkified text={intro} />
-        </p>
+        <Land>
+          <p className="w-full text-[#606060]" style={fluidText(18, 20, 22, 24)}>
+            <Linkified text={intro} />
+          </p>
+        </Land>
 
         {sections.map((section) => (
-          <Section key={section.n} n={section.n} title={section.title}>
-            <Body>
-              {section.blocks.length === 1 ? (
-                <Block block={section.blocks[0]} />
-              ) : (
-                <div className="flex flex-col" style={{ gap: fluid(22, 24) }}>
-                  {section.blocks.map((block, index) => (
-                    <Block key={index} block={block} />
-                  ))}
-                </div>
-              )}
-            </Body>
-          </Section>
+          <Land key={section.n}>
+            <Section n={section.n} title={section.title}>
+              <Body>
+                {section.blocks.length === 1 ? (
+                  <Block block={section.blocks[0]} />
+                ) : (
+                  <div className="flex flex-col" style={{ gap: fluid(22, 24) }}>
+                    {section.blocks.map((block, index) => (
+                      <Block key={index} block={block} />
+                    ))}
+                  </div>
+                )}
+              </Body>
+            </Section>
+          </Land>
         ))}
       </div>
     </div>

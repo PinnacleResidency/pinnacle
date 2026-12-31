@@ -1,7 +1,11 @@
+"use client"
+
 import Image from "next/image"
+import { motion, useReducedMotion } from "motion/react"
 
 import { BookStrategyButton } from "@/components/cta/book-strategy-button"
 import { fluid, fluidText } from "@/lib/fluid"
+import { inViewOnce, landCards, slideFrom, useDesktop } from "@/lib/section-motion"
 
 const features = [
   {
@@ -22,10 +26,13 @@ const features = [
 ] as const
 
 export function Partnership() {
+  const reduce = useReducedMotion() ?? false
+  const { desktop, ready } = useDesktop()
+  const forkKey = `${ready ? (desktop ? "d" : "m") : "s"}`
   const icon = fluid(24, 28)
 
   return (
-    <section id="partnership" className="bg-white">
+    <section id="partnership" className="overflow-x-clip bg-white">
       <div
         className="mx-auto flex w-full max-w-[1512px] flex-col lg:flex-row lg:items-center lg:justify-between"
         style={{
@@ -65,14 +72,18 @@ export function Partnership() {
           className="flex w-full min-w-0 list-none flex-col lg:max-w-[620px] lg:flex-[620]"
           style={{ gap: fluid(32, 32) }}
         >
-          {features.map((feature) => (
-            <li
-              key={feature.title}
+          {features.map((feature, index) => (
+            <motion.li
+              key={`${feature.title}-${forkKey}`}
               className="flex items-start border-t border-[#e6e6e6]"
               style={{
                 paddingTop: fluid(32, 32),
                 gap: fluid(32, 45),
               }}
+              initial={ready ? slideFrom("right", desktop, reduce) : false}
+              whileInView={{ x: 0, y: 0 }}
+              viewport={inViewOnce}
+              transition={{ ...landCards, delay: index * 0.08 }}
             >
               <Image
                 src={feature.icon}
@@ -97,7 +108,7 @@ export function Partnership() {
                   {feature.body}
                 </p>
               </div>
-            </li>
+            </motion.li>
           ))}
         </ul>
       </div>

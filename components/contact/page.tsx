@@ -1,8 +1,9 @@
 import { ContactForm } from "@/components/contact/form"
 import { BlogCta } from "@/components/blog/cta"
+import { Land } from "@/components/motion/land"
 import { fluid, fluidText } from "@/lib/fluid"
 
-export function  ContactPage() {
+export function ContactPage() {
   return (
     <>
       <section
@@ -27,7 +28,9 @@ export function  ContactPage() {
           >
             Let’s get in touch
           </h1>
-          <ContactForm />
+          <Land onView={false}>
+            <ContactForm />
+          </Land>
         </div>
       </section>
       <BlogCta />

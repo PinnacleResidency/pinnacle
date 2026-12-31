@@ -48,6 +48,15 @@ export const aboutLinks = megaMenus.about.items
 export const pathwayLinks = megaMenus.pathways.items
 export const resourceLinks = megaMenus.resources.items
 
+export function activeMegaItemHref(
+  pathname: string,
+  items: readonly MegaItem[]
+): string | undefined {
+  return items.find(
+    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
+  )?.href
+}
+
 export function activeMegaId(pathname: string): MegaMenuId | null {
   if (
     pathname.startsWith("/about") ||

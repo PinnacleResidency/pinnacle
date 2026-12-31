@@ -1,7 +1,11 @@
+"use client"
+
 import Image from "next/image"
+import { motion, useReducedMotion } from "motion/react"
 
 import { BookStrategyButton } from "@/components/cta/book-strategy-button"
 import { fluid, fluidText } from "@/lib/fluid"
+import { inViewOnce, landCards, slideFrom, useDesktop } from "@/lib/section-motion"
 
 const desktopGradient =
   "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 1512 856' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect width='100%' height='100%' fill='url(%23g)'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(107 74.268 -131.18 143.61 726.5 304.22)'><stop stop-color='rgb(15,15,15)' offset='0'/><stop stop-color='rgb(13,26,11)' offset='1'/></radialGradient></defs></svg>\")"
@@ -14,16 +18,22 @@ const steps = [
     icon: "/images/journey/puzzle.svg",
     title: "Initial Assessment",
     body: "We review your background, achievements, and career goals to determine the best immigration path for you",
+    side: "left" as const,
+    delay: 0,
   },
   {
     icon: "/images/journey/fire.svg",
     title: "Strategy & Document Prep",
     body: "We identify supporting evidence, refine your documents, draft recommendation letters, and organize your case for maximum impact.",
+    side: "up" as const,
+    delay: 0.1,
   },
   {
     icon: "/images/journey/pen-tool.svg",
     title: "Final Review & Handoff",
     body: "We review your completed petition package with you and answer any remaining questions before you sign and file.",
+    side: "right" as const,
+    delay: 0.2,
   },
 ] as const
 
@@ -32,6 +42,10 @@ export function Journey({
 }: {
   showCta?: boolean
 } = {}) {
+  const reduce = useReducedMotion() ?? false
+  const { desktop, ready } = useDesktop()
+  const forkKey = `${ready ? (desktop ? "d" : "m") : "s"}`
+
   return (
     <section id="journey" className="relative overflow-hidden">
       <div
@@ -87,8 +101,8 @@ export function Journey({
           style={{ gap: fluid(16, 20) }}
         >
           {steps.map((step) => (
-            <li
-              key={step.title}
+            <motion.li
+              key={`${step.title}-${forkKey}`}
               className="flex w-full min-w-0 flex-col items-start overflow-hidden rounded-[24px] bg-[#121c0f] text-left lg:flex-1"
               style={{
                 minHeight: fluid(214, 236),
@@ -97,6 +111,10 @@ export function Journey({
                 paddingBottom: fluid(32, 32),
                 gap: fluid(16, 16),
               }}
+              initial={ready ? slideFrom(step.side, desktop, reduce) : false}
+              whileInView={{ x: 0, y: 0 }}
+              viewport={inViewOnce}
+              transition={{ ...landCards, delay: step.delay }}
             >
               <span className="inline-flex items-center rounded-[32px] bg-[rgba(193,251,106,0.2)] px-1.5 py-2">
                 <Image
@@ -118,14 +136,11 @@ export function Journey({
                 >
                   {step.title}
                 </h3>
-                <p
-                  className="text-[#afcba8]"
-                  style={fluidText(18, 18, 22, 22)}
-                >
+                <p className="text-[#afcba8]" style={fluidText(18, 18, 22, 22)}>
                   {step.body}
                 </p>
               </div>
-            </li>
+            </motion.li>
           ))}
         </ul>
 

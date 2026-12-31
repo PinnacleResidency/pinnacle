@@ -4,12 +4,14 @@ import Image from "next/image"
 import Link from "next/link"
 import type { CSSProperties } from "react"
 
+import { CropZoom } from "@/components/motion/land"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   useCarousel,
 } from "@/components/ui/carousel"
+import { cardLinkClass } from "@/lib/card-link"
 import { fluid, fluidText } from "@/lib/fluid"
 import {
   caseStudies,
@@ -87,13 +89,17 @@ function CaseStudyCard({
   className?: string
 }) {
   return (
-    <article
+    <Link
+      href={study.href}
+      data-cta=""
       className={cn(
-        "flex h-[400px] w-[320px] flex-col overflow-hidden rounded-[20px] border border-solid border-[#e4e2dd] bg-white lg:w-[min(850px,calc(100vw*850/1512))] lg:flex-row lg:rounded-[24px]",
+        "group flex h-[400px] w-[320px] flex-col overflow-hidden rounded-[20px] border border-solid border-[#e4e2dd] bg-white lg:w-[min(850px,calc(100vw*850/1512))] lg:flex-row lg:rounded-[24px]",
+        cardLinkClass,
         className
       )}
     >
       <div className="relative mx-1 mt-1 h-[240px] w-[calc(100%-8px)] overflow-hidden rounded-[16px] lg:mx-2 lg:my-2 lg:h-[calc(100%-16px)] lg:w-[min(307px,36.14%)] lg:shrink-0 lg:rounded-[20px]">
+        <CropZoom className="absolute inset-0">
         <CroppedPhoto
           study={study}
           crop={study.mobileCrop}
@@ -106,6 +112,7 @@ function CaseStudyCard({
           className="hidden lg:block"
           preload={preload}
         />
+        </CropZoom>
         <div
           className="pointer-events-none absolute inset-0 rounded-[16px] bg-[rgba(112,87,34,0.2)] lg:rounded-[20px]"
           aria-hidden
@@ -122,8 +129,7 @@ function CaseStudyCard({
           <p className="w-full text-[#202020]" style={fluidText(18, 35, 22, 40)}>
             {study.title}
           </p>
-          <Link
-            href={study.href}
+          <span
             className="inline-flex items-center border-b border-solid border-[#202020] font-medium text-[#202020]"
             style={{
               ...fluidText(16, 18, 20, 24),
@@ -137,16 +143,16 @@ function CaseStudyCard({
               width={20}
               height={20}
               unoptimized
-              className="block max-w-none"
+              className="block max-w-none transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
               style={{
                 width: fluid(16, 20),
                 height: fluid(16, 20),
               }}
             />
-          </Link>
+          </span>
         </div>
       </div>
-    </article>
+    </Link>
   )
 }
 

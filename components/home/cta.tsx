@@ -1,8 +1,12 @@
+"use client"
+
 import Image from "next/image"
 import type { CSSProperties } from "react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { BookStrategyButton } from "@/components/cta/book-strategy-button"
 import { fluid, fluidText } from "@/lib/fluid"
+import { inViewOnce, landCards, slideFrom, useDesktop } from "@/lib/section-motion"
 import { cn } from "@/lib/utils"
 
 type CtaImageCrop = {
@@ -77,6 +81,9 @@ export function Cta({
   mobileCopyStyle?: CSSProperties
   image?: CtaImage
 } = {}) {
+  const reduce = useReducedMotion() ?? false
+  const { desktop, ready } = useDesktop()
+  const forkKey = `${ready ? (desktop ? "d" : "m") : "s"}`
   const accent = (
     <span className={cn(accentNowrap && "whitespace-nowrap", accentClassName)}>
       {headingAccent}
@@ -85,7 +92,7 @@ export function Cta({
   const muted = <span className="text-[#707070]">{headingMuted}</span>
 
   return (
-    <section id="cta" className="bg-white">
+    <section id="cta" className="overflow-x-clip bg-white">
       <div
         className="mx-auto grid w-full max-w-[1512px] grid-cols-1 lg:grid-cols-[minmax(0,550px)_minmax(0,650px)] lg:items-center lg:justify-between"
         style={{
@@ -125,26 +132,39 @@ export function Cta({
           </div>
         </div>
 
-        <div
+        <motion.div
+          key={`photo-${forkKey}`}
           className="relative w-full min-w-0 overflow-hidden rounded-[24px] lg:max-w-[650px]"
           style={{
             maxWidth: fluid(392, 650),
             height: fluid(350, 480),
           }}
+          initial={ready ? slideFrom("right", desktop, reduce, 40) : false}
+          whileInView={{ x: 0, y: 0 }}
+          viewport={inViewOnce}
+          transition={landCards}
         >
-          {image.mobile ? (
-            <>
-              <CtaPhoto image={image} crop={image.mobile} className="lg:hidden" />
-              <CtaPhoto image={image} crop={image} className="hidden lg:block" />
-            </>
-          ) : (
-            <CtaPhoto image={image} crop={image} />
-          )}
+          <motion.div
+            className="absolute inset-0"
+            initial={ready && !reduce ? { scale: 1.08 } : false}
+            whileInView={{ scale: 1 }}
+            viewport={inViewOnce}
+            transition={landCards}
+          >
+            {image.mobile ? (
+              <>
+                <CtaPhoto image={image} crop={image.mobile} className="lg:hidden" />
+                <CtaPhoto image={image} crop={image} className="hidden lg:block" />
+              </>
+            ) : (
+              <CtaPhoto image={image} crop={image} />
+            )}
+          </motion.div>
           <div
             className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[rgba(67,109,5,0)] to-[143.44%] to-[rgba(3,20,1,0.8)]"
             aria-hidden
           />
-        </div>
+        </motion.div>
 
         <div
           className="flex w-full flex-col items-start lg:hidden"

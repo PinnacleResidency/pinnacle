@@ -1,6 +1,9 @@
+"use client"
+
 import Image from "next/image"
 
 import { BookStrategyButton } from "@/components/cta/book-strategy-button"
+import { Land } from "@/components/motion/land"
 import { fluid, fluidText } from "@/lib/fluid"
 import { sessionFits } from "@/lib/book"
 
@@ -60,10 +63,11 @@ export function BookRightForYou() {
           className="grid w-full list-none grid-cols-1 lg:grid-cols-3"
           style={{ gap: fluid(16, 32) }}
         >
-          {sessionFits.map((fit) => (
-            <li
-              key={fit}
-              className="flex flex-col items-start rounded-[24px] bg-[#121c0f] text-left"
+          {sessionFits.map((fit, index) => (
+            <li key={fit}>
+            <Land
+              delay={index * 0.08}
+              className="flex h-full flex-col items-start rounded-[24px] bg-[#121c0f] text-left"
               style={{
                 paddingInline: fluid(20, 28),
                 paddingBlock: fluid(24, 32),
@@ -85,6 +89,7 @@ export function BookRightForYou() {
               >
                 {fit}
               </p>
+            </Land>
             </li>
           ))}
         </ul>
