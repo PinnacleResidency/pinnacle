@@ -2,6 +2,7 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
@@ -13,7 +14,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/guide",
-        destination: "/guide/two-roads-to-america.pdf",
+        destination: "/#guide",
         permanent: false,
       },
     ]
@@ -26,15 +27,6 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
-          },
-        ],
-      },
-      {
-        source: "/guide/two-roads-to-america.pdf",
-        headers: [
-          {
-            key: "Content-Disposition",
-            value: 'inline; filename="two-roads-to-america.pdf"',
           },
         ],
       },

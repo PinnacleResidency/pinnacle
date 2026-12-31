@@ -182,7 +182,7 @@ function toBlogPost(item: SanityBlogListItem): BlogPost | null {
 
   const cover = item.coverImage
   const image = cover?.asset
-    ? urlFor(cover as Parameters<typeof urlFor>[0]).width(2400).url()
+    ? urlFor(cover as Parameters<typeof urlFor>[0]).width(1920).fit("max").url()
     : images.capitol.image
 
   return {

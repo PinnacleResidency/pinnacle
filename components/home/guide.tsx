@@ -67,11 +67,7 @@ export function Guide() {
               organizing your filing packet.
             </p>
           </div>
-          <BookStrategyButton
-            href="/guide/two-roads-to-america.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <BookStrategyButton type="button">
             Get the Step-by-Step Guide
           </BookStrategyButton>
         </div>
